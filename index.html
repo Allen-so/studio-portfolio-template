@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A configurable personal portfolio template.">
+<meta name="theme-color" content="#193a31"><title>Portfolio</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="portfolio.config.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip" data-i="skip">Skip to content</a>
+<header class="topbar">
+  <a href="#home" class="brand" aria-label="Home"><span class="seal" id="brand-seal">P</span><span><span id="brand-name">Your Name</span><small data-i="brand">PERSONAL PORTFOLIO</small></span></a>
+  <nav aria-label="Primary" id="main-nav"></nav>
+  <div class="controls"><button type="button" id="language" aria-label="Switch to Traditional Chinese">繁</button><button type="button" id="theme" class="theme" aria-label="Switch appearance">☾</button><span id="cv-slot"></span></div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer><div id="foot-name">Portfolio</div><div><a href="#contact" data-i="contact">Contact</a></div></footer>
+<noscript><section class="noscript"><h1>Portfolio template</h1><p>Enable JavaScript or read portfolio.config.js to view this static portfolio.</p></section></noscript>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.DS_Store
+.AppleDouble
+._*
+.env
+.env.*
+*.log
+*.tmp
+*.command
+Review/
+approved-artwork/
+*.zip
+*.bak
+assets/custom/*
+!assets/custom/.gitkeep
