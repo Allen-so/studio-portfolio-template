@@ -2,6 +2,10 @@
 
 A lightweight, bilingual personal portfolio template with a single-action landing page, four-project journal, responsive navigation, light/dark themes and subtle page transitions.
 
+## Demonstration
+
+[Watch the portfolio walkthrough (MP4)](https://github.com/Allen-so/studio-portfolio-template/releases/download/v1.0.0/portfolio-walkthrough.mp4). This is a separate showcase of a populated portfolio; the template files remain empty and do not include the showcase's personal content.
+
 ## Quick start
 
 1. Download or clone the repository.
