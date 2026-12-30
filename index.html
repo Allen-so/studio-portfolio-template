@@ -2,4 +2,26 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio Portfolio Template · Demonstration</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f2eb;color:#22372b;font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:7vh auto;padding:0 24px}p{color:#53665a}h1{font-size:clamp(24px,4vw,42px);letter-spacing:-.035em;margin:8px 0 12px}video{display:block;width:100%;aspect-ratio:16/9;background:#101714;border-radius:14px;box-shadow:0 12px 38px #263b2824}a{color:#326344}nav{margin-top:22px;display:flex;gap:20px;flex-wrap:wrap}small{display:block;margin-top:20px;color:#6b756d}
-</style></head><body><main><p>STUDIO PORTFOLIO TEMPLATE · DEMONSTRATION</p><h1>Portfolio walkthrough</h1><p>A live demonstration of the personal website built with this template.</p><video controls playsinline preload="metadata" aria-label="Portfolio walkthrough"><source src="portfolio-walkthrough.mp4" type="video/mp4"><a href="portfolio-walkthrough.mp4">Open MP4</a></video><nav><a href="https://github.com/Allen-so/studio-portfolio-template">View template on GitHub</a><a href="https://github.com/Allen-so/studio-portfolio-template/releases/download/v1.0.0/portfolio-walkthrough.mp4">Download video</a></nav><small>The reusable template contains no personal profile or personal assets. This separately published walkthrough is a demonstration only.</small></main></body></html>
+</style></head><body><main><p>STUDIO PORTFOLIO TEMPLATE · DEMONSTRATION</p><h1>Portfolio walkthrough</h1><p>A live demonstration of the personal website built with this template.</p><video controls playsinline preload="metadata" aria-label="Portfolio walkthrough"><source src="portfolio-walkthrough.mp4" type="video/mp4"><a href="portfolio-walkthrough.mp4">Open MP4</a></video><p id="player-status" role="status" aria-live="polite"></p><nav><a href="https://github.com/Allen-so/studio-portfolio-template">View template on GitHub</a><a href="https://github.com/Allen-so/studio-portfolio-template/releases/download/v1.0.0/portfolio-walkthrough.mp4">Download video</a></nav><small>The reusable template contains no personal profile or personal assets. This separately published walkthrough is a demonstration only.</small></main><script>
+const video=document.querySelector("video"), status=document.querySelector("#player-status");
+let retry, fallback=false;
+const cancel=()=>clearTimeout(retry);
+video.addEventListener("playing",()=>{cancel();status.textContent=""});
+video.addEventListener("pause",cancel);
+video.addEventListener("waiting",schedule);
+video.addEventListener("play",schedule);
+function schedule(){
+  if(fallback||video.currentTime>0.1)return;
+  cancel();retry=setTimeout(async()=>{
+    if(video.paused||video.currentTime>0.1||fallback)return;
+    fallback=true;status.textContent="Preparing the video for playback…";
+    try{
+      const response=await fetch("portfolio-walkthrough.mp4");
+      if(!response.ok)throw Error("Video request failed");
+      video.src=URL.createObjectURL(await response.blob());
+      try{await video.play();status.textContent=""}
+      catch{status.textContent="Video ready. Press Play to start."}
+    }catch{status.textContent="Unable to load the player. Use Download video instead."}
+  },3500);
+}
+</script></body></html>
