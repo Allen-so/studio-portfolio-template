@@ -4,7 +4,7 @@ A lightweight, bilingual personal portfolio template with a single-action landin
 
 ## Demonstration
 
-[Watch the portfolio walkthrough (MP4)](https://github.com/Allen-so/studio-portfolio-template/releases/download/v1.0.0/portfolio-walkthrough.mp4). This is a separate showcase of a populated portfolio; the template files remain empty and do not include the showcase's personal content.
+[▶ Watch the portfolio walkthrough](https://allen-so.github.io/studio-portfolio-template/index.html) · [Download MP4](https://github.com/Allen-so/studio-portfolio-template/releases/download/v1.0.0/portfolio-walkthrough.mp4). This is a separate showcase of a populated portfolio; the template files remain empty and do not include the showcase's personal content.
 
 ## Quick start
 
